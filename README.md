@@ -1,6 +1,6 @@
 # Hi, I’m Michael Nguetsa
 
-I study distributed LLM inference. When the worker holding a conversation’s KV cache is busy, is it faster to wait for it, transfer the cache to another worker, or recompute it there?
+I’m currently exploring inference engineering and distributed systems, with a focus on making LLM serving faster and more memory-efficient.
 
 | Project | What it is | Result |
 | --- | --- | --- |
