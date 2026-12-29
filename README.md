@@ -1,6 +1,6 @@
 # Hi, I’m Michael Nguetsa
 
-I’m currently exploring inference engineering and distributed systems, with a focus on making LLM serving faster and more memory-efficient.
+I am a backend engineer currently exploring inference engineering, with a focus on making LLM serving faster and more memory-efficient.
 
 | Project | What it is | Result |
 | --- | --- | --- |
