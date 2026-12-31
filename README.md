@@ -12,4 +12,4 @@ In a separate experiment on idle A100 GPUs, preparing a fully evicted 7,680-toke
 
 The Python SDK and HTTP service work with vLLM. Shadow mode lets engineers see which hints would trigger preparation before enabling it.
 
-[Quickstart](https://github.com/mnguetsa/kvcue#quickstart) · [Results and limitations](https://github.com/mnguetsa/kvcue#results) · [Deployment](https://github.com/mnguetsa/kvcue#deployment)
+[Documentation](https://mnguetsa.github.io/kvcue/) · [Quickstart](https://mnguetsa.github.io/kvcue/quickstart/) · [Integration examples](https://mnguetsa.github.io/kvcue/recipes/) · [Results and limitations](https://mnguetsa.github.io/kvcue/benchmarking/) · [Deployment](https://mnguetsa.github.io/kvcue/deployment/)
