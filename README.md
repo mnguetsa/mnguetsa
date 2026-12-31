@@ -6,7 +6,9 @@ I’m a backend engineer working on LLM inference. I’m interested in how servi
 
 When someone returns to a long conversation, the inference worker may have evicted its KV cache. I built KVCue to test whether a typing or resume signal gives an idle worker enough time to prepare that history before the next message arrives. The draft stays on the client.
 
-In six paired tests on A100 GPUs with fully evicted 7,680-token histories, advance preparation reduced the average wait for the first token from **191 ms to 75 ms**. Across a simulated mix of 43,058 requests, the average gain was **about 1%**. That gap is why KVCue checks history length, cache residency and worker load before prefetching.
+I measured the wait for the first token on **1,419 follow-ups across 675 conversations** in a simulation based on Alibaba’s Qwen trace. Each follow-up shared at least 7,680 tokens with the previous turn. Selective prefetching reduced the average wait by **11.0%** across those follow-ups and by **21.0%** when the entire history had been evicted.
+
+In a separate experiment on idle A100 GPUs, preparing a fully evicted 7,680-token history before submission cut the average wait from **191 ms to 75 ms** (**60.5%**) across six paired tests.
 
 The Python SDK and HTTP service work with vLLM. Shadow mode lets engineers see which hints would trigger preparation before enabling it.
 
