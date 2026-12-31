@@ -10,6 +10,6 @@ I measured the wait for the first token on **1,419 follow-ups across 675 convers
 
 In a separate experiment on idle A100 GPUs, preparing a fully evicted 7,680-token history before submission cut the average wait from **191 ms to 75 ms** (**60.5%**) across six paired tests.
 
-The Python SDK and HTTP service work with vLLM. Shadow mode lets engineers see which hints would trigger preparation, whether kvcue is worth it in their deployment before enabling it in smart mode for it to act.
+The Python SDK and HTTP service work with vLLM. Shadow mode lets engineers see which hints would trigger preparation. They can analyze metrics and decide whether kvcue is worth it in their deployment before enabling it in smart mode for it to act.
 
 [Documentation](https://mnguetsa.github.io/kvcue/) · [Quickstart](https://mnguetsa.github.io/kvcue/quickstart/) · [Integration examples](https://mnguetsa.github.io/kvcue/recipes/) · [Results and limitations](https://mnguetsa.github.io/kvcue/benchmarking/) · [Deployment](https://mnguetsa.github.io/kvcue/deployment/)
