@@ -10,14 +10,14 @@ I measured the wait for the first token on **1,419 follow-ups across 675 convers
 
 In a separate experiment on idle A100 GPUs, preparing a fully evicted 7,680-token history before submission cut the average wait from **191 ms to 75 ms** (**60.5%**) across six paired tests.
 
-I also [tested KVCue on A100 GPUs](https://github.com/mnguetsa/kvcue#results) with a second request streaming at the same time. For fully evicted 7,680-token conversations, KVCue had one second to prepare the history before Send. I measured the average wait from Send to the first visible text across four paired trials per vLLM version.
+I also ran [**100 paired trials per vLLM version**](https://github.com/mnguetsa/kvcue#results) on A100 GPUs with a second request streaming alongside each follow-up. Each pair used the same fully evicted 7,680-token history. I measured the average wait from Send to the first visible text, with and without a typing hint one second before Send.
 
 | vLLM | Without hints | With KVCue | Improvement |
 | --- | ---: | ---: | ---: |
-| 0.35 | 189 ms | 102 ms | **46.1%** |
-| 0.36 | 147 ms | 61 ms | **58.8%** |
+| 0.35 | 170.9 ms | 104.5 ms | **38.9%** |
+| 0.36 | 132.8 ms | 55.0 ms | **58.6%** |
 
-Percentages use unrounded times. I used eager execution for vLLM 0.35 and compiled execution for 0.36.
+KVCue used vLLM KV event sockets on a fixed worker for all 200 hints. I used eager execution for vLLM 0.35 and compiled execution for 0.36. [Measurements and confidence intervals](https://mnguetsa.github.io/kvcue/benchmarking/#a100-streaming-tests)
 
 The Python SDK and HTTP service work with vLLM. Shadow mode lets engineers see which hints would trigger preparation. They can analyze metrics and decide whether kvcue is worth it in their deployment before enabling it in smart mode for it to act.
 
