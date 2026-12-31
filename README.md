@@ -1,6 +1,6 @@
 # Hi, I’m Michael Nguetsa
 
-I’m a backend engineer working on LLM inference. I’m interested in how serving systems can reuse computation and reduce the time people wait for a response.
+I’m a backend engineer exploring LLM inference. I’m interested in how serving systems can reuse computation and reduce the time people wait for a response.
 
 ## [KVCue](https://github.com/mnguetsa/kvcue) · Selective KV Cache Prefetching for Long-Context LLM Conversations
 
