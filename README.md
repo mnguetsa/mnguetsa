@@ -1,16 +1,12 @@
 # Hi, I’m Michael Nguetsa
 
-I’m a backend engineer exploring how AI systems can reuse work from earlier messages to answer faster.
+I’m a backend engineer exploring LLM inference. I’m interested in how serving systems can reuse computation and reduce the time people wait for a response and even reduce inference costs.
 
-## [KVCue](https://github.com/mnguetsa/kvcue) · Faster replies in long conversations
+## [KVCue](https://github.com/mnguetsa/kvcue) · Selective KV Cache Prefetching for Long-Context LLM Conversations
 
-When you return to a long chat, the server may need to read the conversation again before it can reply. I built KVCue so the server can get a head start when you begin typing. Your draft stays on your device.
+When someone returns to a long conversation, the inference worker may have evicted its KV cache. I built KVCue to test whether a typing or resume signal gives an idle worker enough time to prepare that history before the next message arrives. The draft stays on the client.
 
-### How much sooner did the reply appear?
-
-I tested KVCue on **2x NVIDIA A100 GPUs**. Each GPU ran a different version of vLLM, the software that runs the model. I measured the time from pressing **Send** to seeing the reply start.
-
-Each row averages **100 matched trials**. For each of 100 simulated chats, I compared the same follow-up with and without a typing signal one second before Send. Before each run, the chat history was cleared from the server’s cache. Another request arrived at Send.
+I [tested KVCue on **2x NVIDIA A100 GPUs**](https://github.com/mnguetsa/kvcue#results), one per vLLM version. Each row averages **100 matched trials**. For each of 100 simulated chats, I sent the same follow-up with and without a typing hint one second before Send. Each run started with the chat history cleared from the cache. I measured the wait from Send to the first visible text while another request ran alongside it.
 
 | Chat length (tokens) | vLLM | No hint | KVCue default | KVCue tuned | Shorter wait |
 | ---: | --- | ---: | ---: | ---: | ---: |
@@ -21,6 +17,8 @@ Each row averages **100 matched trials**. For each of 100 simulated chats, I com
 | 7,680 | 0.35 | 156.2 ms | 101.5 ms | — | **35.0%** |
 | 7,680 | 0.36 | 126.5 ms | 51.5 ms | — | **59.3%** |
 
-KVCue skips chats shorter than **4,096 tokens** by default. At 2,048 tokens, I ran each chat once more with a lower limit (**tuned**). The longer chats already qualified, so they needed no extra run. **Shorter wait** shows how much time preparing the chat saved compared with no hint.
+KVCue skips chats shorter than **4,096 tokens** by default. At 2,048 tokens, I also tested a lower limit. **Shorter wait** shows the savings over no hint, using the tuned setting at 2,048 tokens and the default for longer chats.
+
+The Python SDK and HTTP service work with vLLM. Shadow mode lets engineers see which hints would trigger preparation. They can analyze metrics and decide whether kvcue is worth it in their deployment before enabling it in smart mode for it to act.
 
 [Documentation](https://mnguetsa.github.io/kvcue/) · [Quickstart](https://mnguetsa.github.io/kvcue/quickstart/) · [Integration examples](https://mnguetsa.github.io/kvcue/recipes/) · [Results and limitations](https://mnguetsa.github.io/kvcue/benchmarking/) · [Deployment](https://mnguetsa.github.io/kvcue/deployment/)
